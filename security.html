@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security — TAYF Password Guardian</title>
+<meta name="description" content="How TAYF Password Guardian is built to keep your passwords in your browser: architecture, Web Crypto usage, and known limitations.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= NAVIGATION ================= -->
+<header class="nav" id="siteNav">
+  <div class="nav__inner">
+    <a href="index.html#home" class="nav__logo" aria-label="TAYF Password Guardian — Home">
+      <span class="nav__logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L4 5.5V11c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V5.5L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9 12.3l2 2 4-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="nav__logo-text">TAYF<span class="nav__logo-thin">GUARDIAN</span></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="index.html#home" class="nav__link" data-nav>HOME</a>
+      <a href="index.html#checker" class="nav__link" data-nav>CHECKER</a>
+      <a href="index.html#generator" class="nav__link" data-nav>GENERATOR</a>
+      <a href="index.html#suggestions" class="nav__link" data-nav>SUGGESTIONS</a>
+      <a href="index.html#guide" class="nav__link" data-nav>SECURITY GUIDE</a>
+      <a href="index.html#about" class="nav__link" data-nav>ABOUT</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section legal-page">
+    <div class="section__inner section__inner--narrow">
+      <p class="legal-page__eyebrow">SECURITY</p>
+      <h1 class="legal-page__title">Security</h1>
+      <p class="legal-page__lede">A technical look at how TAYF Password Guardian is built to keep every password in your browser and nowhere else.</p>
+      <span class="legal-page__updated"><span class="status-dot" aria-hidden="true"></span>LAST UPDATED — AUGUST 25, 2026</span>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="section__inner">
+      <div class="legal-layout">
+      <nav class="legal-toc" aria-label="On this page">
+        <span class="legal-toc__label">On this page</span>
+        <a href="#architecture">Security Architecture</a>
+        <a href="#never-does">What the Application Never Does</a>
+        <a href="#web-crypto">Web Crypto API Usage</a>
+        <a href="#breach-check-sec">The Optional Breach Check</a>
+        <a href="#local-storage-sec">Local Storage</a>
+        <a href="#limitations">Known Limitations</a>
+        <a href="#disclosure">Reporting a Vulnerability</a>
+      </nav>
+        <div class="legal-content">
+        <div class="legal-section" id="architecture">
+          <span class="legal-section__num">01</span>
+          <h2>Security Architecture</h2>
+
+          <p>TAYF Password Guardian is a client-only application. There is no backend for password analysis or generation, and none is needed — every calculation happens synchronously in your browser's own JavaScript engine, using the Web Crypto API for anything that touches randomness or hashing.</p>
+          <div class="legal-highlight"><p>Because there is no server in the analysis path, there is no server-side database, log file, or backup that could ever contain a password you typed into this tool.</p></div>
+
+        </div>
+        <div class="legal-section" id="never-does">
+          <span class="legal-section__num">02</span>
+          <h2>What the Application Never Does</h2>
+
+          <p>Specifically, the application never:</p>
+          <ul>
+            <li>Sends a plaintext password to a server</li>
+            <li>Stores a password in a database, <code>localStorage</code>, <code>sessionStorage</code>, or a cookie</li>
+            <li>Places a password in a URL</li>
+            <li>Logs a password or prints one to the console</li>
+            <li>Sends a password to analytics or any third-party API</li>
+          </ul>
+
+        </div>
+        <div class="legal-section" id="web-crypto">
+          <span class="legal-section__num">03</span>
+          <h2>Web Crypto API Usage</h2>
+
+          <p>Two Web Crypto primitives are used throughout the application:</p>
+          <ul>
+            <li><code>crypto.getRandomValues()</code> — the sole source of randomness for generated passwords and for shuffling character order. Values are drawn with rejection sampling to avoid modulo bias. <code>Math.random()</code> is never used for anything password-related.</li>
+            <li><code>crypto.subtle.digest('SHA-1', …)</code> — used only to compute a local hash prefix for the optional breach check, described below.</li>
+          </ul>
+          <p>Password generation guarantees at least one character from every selected category, then fills the remaining length from the combined pool and performs a cryptographically secure Fisher–Yates shuffle before returning a result.</p>
+
+        </div>
+        <div class="legal-section" id="breach-check-sec">
+          <span class="legal-section__num">04</span>
+          <h2>The Optional Breach Check</h2>
+
+          <p>The breach check uses k-anonymity against the Have I Been Pwned Pwned Passwords range API. Your password is hashed locally with SHA-1; only the first 5 characters of that hash are sent over the network. The full password and the full hash never leave your browser. This feature is opt-in — it never runs unless you click the button — and requires network access to function.</p>
+
+        </div>
+        <div class="legal-section" id="local-storage-sec">
+          <span class="legal-section__num">05</span>
+          <h2>Local Storage</h2>
+
+          <p>The only value written to <code>localStorage</code> is your light/dark theme preference. No password, password fragment, generated suggestion, or analysis result is ever written to persistent browser storage.</p>
+
+        </div>
+        <div class="legal-section" id="limitations">
+          <span class="legal-section__num">06</span>
+          <h2>Known Limitations</h2>
+
+          <p>Security tooling should always be described honestly, including where it falls short:</p>
+          <ul>
+            <li>Entropy and scoring are heuristic estimates, not formal guarantees of resistance to attack.</li>
+            <li>The local common-password list is intentionally small; it will not catch every breached or predictable password.</li>
+            <li>The optional breach check depends on a third-party API and requires network access — it will not function offline.</li>
+            <li>This tool evaluates the password itself. It cannot detect phishing, keyloggers, reused passwords across other services, or a compromised device.</li>
+          </ul>
+
+        </div>
+        <div class="legal-section" id="disclosure">
+          <span class="legal-section__num">07</span>
+          <h2>Reporting a Vulnerability</h2>
+
+          <p>If you believe you've found a security issue in TAYF Password Guardian, please open an issue on the project's GitHub repository (linked in the footer) with as much detail as you can provide. Because this is a client-side, no-backend project, most reports will relate to the front-end code itself rather than server infrastructure.</p>
+
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__scan" aria-hidden="true"></div>
+  <div class="footer__inner">
+
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__brand-name">TAYF PASSWORD GUARDIAN</span>
+        <span class="footer__brand-tag">Privacy-first password security.</span>
+      </div>
+
+      <div class="footer__columns">
+        <div class="footer__col">
+          <h4>Product</h4>
+          <a href="index.html#checker">Password Checker</a>
+          <a href="index.html#generator">Password Generator</a>
+          <a href="index.html#suggestions">Password Suggestions</a>
+          <a href="index.html#checker">Entropy Analyzer</a>
+        </div>
+        <div class="footer__col">
+          <h4>Security</h4>
+          <a href="index.html#checker">Password Security</a>
+          <a href="index.html#guide">Password Best Practices</a>
+          <a href="index.html#guide">Security Guide</a>
+          <a href="privacy.html">Privacy Protection</a>
+        </div>
+        <div class="footer__col">
+          <h4>Resources</h4>
+          <a href="index.html#about">About</a>
+          <a href="index.html#about">How It Works</a>
+          <a href="index.html#guide">Security Guide</a>
+          <a href="README.md">Documentation</a>
+        </div>
+        <div class="footer__col">
+          <h4>Connect</h4>
+          <a href="https://github.com" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com" rel="noopener">LinkedIn</a>
+          <a href="index.html#about">Contact</a>
+          <a href="index.html#about">Portfolio</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__status">
+      <h4 class="footer__status-title">System Status</h4>
+      <div class="footer__status-grid">
+        <div class="status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          CLIENT-SIDE PROCESSING ACTIVE
+        </div>
+        <div class="status-chip">
+          <span class="status-chip__label">PASSWORD DATA</span>
+          <span class="status-chip__value">NOT STORED</span>
+        </div>
+        <div class="status-chip">
+          <span class="status-chip__label">PASSWORD TRANSMISSION</span>
+          <span class="status-chip__value">DISABLED</span>
+        </div>
+      </div>
+      <p class="footer__privacy-msg">Password analysis and generation are performed locally in your browser. TAYF Password Guardian does not store or transmit your passwords.</p>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 TAYF PASSWORD GUARDIAN — Built with privacy and security in mind.</p>
+      <div class="footer__legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

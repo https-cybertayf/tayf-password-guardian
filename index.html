@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAYF Password Guardian — Privacy-First Password Security</title>
+<meta name="description" content="Check password strength, estimate entropy, and generate cryptographically secure passwords — entirely in your browser. Nothing is ever uploaded.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= NAVIGATION ================= -->
+<header class="nav" id="siteNav">
+  <div class="nav__inner">
+    <a href="#home" class="nav__logo" aria-label="TAYF Password Guardian — Home">
+      <span class="nav__logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L4 5.5V11c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V5.5L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9 12.3l2 2 4-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="nav__logo-text">TAYF<span class="nav__logo-thin">GUARDIAN</span></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#home" class="nav__link" data-nav>HOME</a>
+      <a href="#checker" class="nav__link" data-nav>CHECKER</a>
+      <a href="#generator" class="nav__link" data-nav>GENERATOR</a>
+      <a href="#suggestions" class="nav__link" data-nav>SUGGESTIONS</a>
+      <a href="#guide" class="nav__link" data-nav>SECURITY GUIDE</a>
+      <a href="#about" class="nav__link" data-nav>ABOUT</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <canvas class="hero__field" id="heroField" aria-hidden="true"></canvas>
+    <div class="hero__scanlines" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__vignette" aria-hidden="true"></div>
+
+    <div class="hero__terminal">
+      <p class="hero__prompt" aria-hidden="true">
+        <span class="hero__prompt-user">root@tayf-guardian</span><span class="hero__prompt-sep">:</span><span class="hero__prompt-path">~</span><span class="hero__prompt-sep">$</span>&nbsp;./init --secure-channel<span class="hero__cursor">_</span>
+      </p>
+      <h1 class="hero__title" aria-label="TAYF PASSWORD GUARDIAN">
+        <span class="hero__sweep" id="heroDecode" aria-hidden="true">TAYF PASSWORD GUARDIAN</span>
+      </h1>
+      <p class="hero__status" aria-hidden="true"><span class="hero__status-dot"></span>ENCRYPTION ACTIVE — 0 BYTES TRANSMITTED</p>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true"><span>&darr;</span></div>
+  </section>
+
+  <!-- ================= CHECKER ================= -->
+  <section class="section" id="checker">
+    <div class="section__inner">
+      <p class="eyebrow">01 / ANALYSIS</p>
+      <h2 class="section__title">Password Strength Analyzer</h2>
+      <p class="section__lede">Evaluate your password's security using multiple security factors.</p>
+
+      <div class="checker">
+        <div class="checker__panel panel">
+          <label class="field-label" for="pwInput">Password</label>
+          <div class="pw-field">
+            <input type="password" id="pwInput" class="pw-field__input" placeholder="Enter your password" autocomplete="new-password" spellcheck="false" aria-describedby="pwHelp">
+            <button type="button" class="pw-field__btn" id="toggleVisibility" aria-label="Show password" aria-pressed="false">
+              <svg class="eye eye--show" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
+              <svg class="eye eye--hide" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3l18 18M10.6 10.7a3 3 0 0 0 4.2 4.2M6.6 6.8C4.4 8.2 3 10 3 10s3.6 7 10 7c1.8 0 3.3-.5 4.6-1.2M19.8 15.4C21 13.9 21 12 21 12s-1.6-3.1-4.6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="field-help" id="pwHelp">Nothing you type here ever leaves this browser tab.</p>
+
+          <div class="checker__actions">
+            <button type="button" class="btn btn--ghost" id="fillGenerated">Use a generated password</button>
+            <button type="button" class="btn btn--text" id="clearPw">Clear</button>
+          </div>
+
+          <div class="strength" id="strengthBlock" hidden>
+            <div class="strength__head">
+              <span class="strength__label">PASSWORD STRENGTH</span>
+              <span class="strength__level" id="strengthLevel">—</span>
+            </div>
+            <div class="strength__bar" role="progressbar" aria-label="Password strength score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="strengthBar">
+              <div class="strength__fill" id="strengthFill"></div>
+            </div>
+            <div class="strength__stats">
+              <div class="strength__stat"><span class="strength__stat-label">SCORE</span><span class="strength__stat-value" id="scoreValue">0<small>/100</small></span></div>
+              <div class="strength__stat"><span class="strength__stat-label">ENTROPY</span><span class="strength__stat-value" id="entropyValue">0<small>bits</small></span></div>
+            </div>
+          </div>
+
+          <p class="alert alert--warn" id="commonWarning" hidden>⚠ This password is commonly used and should be avoided.</p>
+          <p class="empty-hint" id="emptyHint">Enter a password to begin analysis.</p>
+        </div>
+
+        <div class="checker__side">
+          <div class="panel" id="requirementsPanel" hidden>
+            <h3 class="panel__title">Password Requirements</h3>
+            <ul class="req-list" id="reqList"></ul>
+          </div>
+
+          <div class="panel" id="entropyPanel" hidden>
+            <h3 class="panel__title">Estimated Entropy</h3>
+            <p class="panel__note">Entropy estimates how difficult a password may be to guess through brute-force search. It's an estimate, not a guarantee of security.</p>
+            <div class="entropy-meter">
+              <div class="entropy-meter__track">
+                <div class="entropy-meter__fill" id="entropyFill"></div>
+              </div>
+              <div class="entropy-meter__scale">
+                <span>0</span><span>28</span><span>60</span><span>80</span><span>100+</span>
+              </div>
+            </div>
+            <p class="entropy-meter__category" id="entropyCategory">—</p>
+          </div>
+
+          <div class="panel" id="recPanel" hidden>
+            <h3 class="panel__title">Security Recommendations</h3>
+            <ul class="rec-list" id="recList"></ul>
+          </div>
+
+          <div class="panel breach-panel">
+            <h3 class="panel__title">Breach Check <span class="tag">optional</span></h3>
+            <p class="panel__note">Uses k-anonymity: only the first 5 characters of a locally-computed SHA-1 hash are ever sent. Your complete password — and its full hash — never leave your browser.</p>
+            <button type="button" class="btn btn--ghost" id="breachCheckBtn" disabled>Check for known breaches</button>
+            <p class="breach-result" id="breachResult" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GENERATOR ================= -->
+  <section class="section section--alt" id="generator">
+    <div class="section__inner">
+      <p class="eyebrow">02 / GENERATION</p>
+      <h2 class="section__title">Secure Password Generator</h2>
+      <p class="section__lede">Generate strong passwords using cryptographically secure randomness.</p>
+
+      <div class="generator">
+        <div class="panel generator__controls">
+          <div class="length-control">
+            <div class="length-control__head">
+              <label for="lengthRange" class="field-label">Password Length</label>
+              <output class="length-control__value" id="lengthValue" for="lengthRange">16</output>
+            </div>
+            <input type="range" min="8" max="128" value="16" id="lengthRange" class="length-control__slider">
+            <p class="field-help">Longer passwords generally provide greater resistance against guessing attacks.</p>
+          </div>
+
+          <fieldset class="option-grid">
+            <legend class="field-label">Character Types</legend>
+            <label class="checkbox"><input type="checkbox" id="optUpper" checked><span>Uppercase Letters <em>A–Z</em></span></label>
+            <label class="checkbox"><input type="checkbox" id="optLower" checked><span>Lowercase Letters <em>a–z</em></span></label>
+            <label class="checkbox"><input type="checkbox" id="optNumbers" checked><span>Numbers <em>0–9</em></span></label>
+            <label class="checkbox"><input type="checkbox" id="optSymbols" checked><span>Symbols <em>!@#$…</em></span></label>
+          </fieldset>
+
+          <label class="checkbox checkbox--single">
+            <input type="checkbox" id="optAmbiguous">
+            <span>Avoid ambiguous characters <em>(0, O, I, l, 1)</em></span>
+          </label>
+
+          <p class="alert alert--error" id="genError" hidden></p>
+
+          <button type="button" class="btn btn--primary btn--full" id="generateBtn">Generate Password</button>
+        </div>
+
+        <div class="panel generator__output">
+          <h3 class="panel__title">Generated Password</h3>
+          <div class="pw-output" id="pwOutputWrap">
+            <code class="pw-output__value" id="pwOutput" aria-live="polite">—</code>
+          </div>
+          <div class="generator__meta" id="genMeta" hidden>
+            <span id="genScoreTag" class="badge">—</span>
+            <span id="genEntropyTag" class="meta-text">— bits</span>
+          </div>
+          <div class="generator__actions">
+            <button type="button" class="btn btn--primary" id="copyBtn" disabled>Copy</button>
+            <button type="button" class="btn btn--ghost" id="regenBtn" disabled>Generate Again</button>
+            <button type="button" class="btn btn--text" id="clearGenBtn" disabled>Clear</button>
+          </div>
+          <p class="copy-toast" id="copyToast" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUGGESTIONS ================= -->
+  <section class="section" id="suggestions">
+    <div class="section__inner">
+      <p class="eyebrow">03 / SUGGESTIONS</p>
+      <h2 class="section__title">Password Suggestions</h2>
+      <p class="section__lede">Generate memorable password combinations.</p>
+
+      <div class="mode-tabs" role="tablist" aria-label="Suggestion mode">
+        <button class="mode-tab is-active" role="tab" aria-selected="true" data-mode="memorable" id="tab-memorable">MEMORABLE</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="random" id="tab-random">RANDOM</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="maximum" id="tab-maximum">MAXIMUM SECURITY</button>
+      </div>
+
+      <div class="suggestions-grid" id="suggestionsGrid"></div>
+
+      <div class="suggestions__footer">
+        <button type="button" class="btn btn--ghost" id="refreshSuggestions">Generate New Combinations</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRIVACY ================= -->
+  <section class="section section--alt privacy">
+    <div class="section__inner">
+      <p class="eyebrow">04 / PRIVACY</p>
+      <h2 class="section__title">Your Password Stays With You</h2>
+      <p class="section__lede">Password analysis and generation happen locally in your browser. Your password is never transmitted to our server.</p>
+
+      <ul class="privacy-grid">
+        <li class="privacy-item"><span class="privacy-item__icon">🔒</span>No password uploads</li>
+        <li class="privacy-item"><span class="privacy-item__icon">🔒</span>No password database</li>
+        <li class="privacy-item"><span class="privacy-item__icon">🔒</span>No password tracking</li>
+        <li class="privacy-item"><span class="privacy-item__icon">🔒</span>Client-side analysis</li>
+        <li class="privacy-item"><span class="privacy-item__icon">🔒</span>Secure browser-based generation</li>
+        <li class="privacy-item"><span class="privacy-item__icon">🔒</span>No password logging</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="section" id="dashboard">
+    <div class="section__inner">
+      <p class="eyebrow">05 / OVERVIEW</p>
+      <h2 class="section__title">Security Overview</h2>
+      <p class="section__lede">A live snapshot of the password currently in the analyzer above.</p>
+
+      <div class="dashboard panel">
+        <div class="dashboard__grid">
+          <div class="dashboard__cell">
+            <span class="dashboard__label">Score</span>
+            <span class="dashboard__value" id="dashScore">—</span>
+          </div>
+          <div class="dashboard__cell">
+            <span class="dashboard__label">Strength</span>
+            <span class="dashboard__value dashboard__value--sm" id="dashStrength">—</span>
+          </div>
+          <div class="dashboard__cell">
+            <span class="dashboard__label">Entropy</span>
+            <span class="dashboard__value" id="dashEntropy">—</span>
+          </div>
+          <div class="dashboard__cell">
+            <span class="dashboard__label">Length</span>
+            <span class="dashboard__value" id="dashLength">—</span>
+          </div>
+          <div class="dashboard__cell">
+            <span class="dashboard__label">Character Types</span>
+            <span class="dashboard__value" id="dashDiversity">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECURITY GUIDE ================= -->
+  <section class="section section--alt" id="guide">
+    <div class="section__inner">
+      <p class="eyebrow">06 / EDUCATION</p>
+      <h2 class="section__title">Password Security Guide</h2>
+      <p class="section__lede">Good passwords are one layer. Here's the rest of the practice.</p>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="guide-card__num">01</span>
+          <h3>Use Long Passwords</h3>
+          <p>Longer passwords generally provide more resistance against guessing attacks.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-card__num">02</span>
+          <h3>Use Unique Passwords</h3>
+          <p>Never reuse the same password across important accounts.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-card__num">03</span>
+          <h3>Use a Password Manager</h3>
+          <p>Password managers can generate and store unique passwords.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-card__num">04</span>
+          <h3>Enable MFA</h3>
+          <p>Multi-factor authentication provides an additional layer of protection.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-card__num">05</span>
+          <h3>Avoid Personal Information</h3>
+          <p>Do not use names, birthdays, phone numbers, or easily available personal information.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-card__num">06</span>
+          <h3>Beware of Phishing</h3>
+          <p>Even strong passwords can be stolen through phishing. Always verify suspicious login pages and messages.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="section__inner section__inner--narrow">
+      <p class="eyebrow">07 / ABOUT</p>
+      <h2 class="section__title">About TAYF Password Guardian</h2>
+      <p class="about-text">TAYF Password Guardian is a privacy-focused cybersecurity tool designed to help users understand password security, evaluate password strength, and generate stronger credentials.</p>
+
+      <div class="about-points">
+        <div class="about-point">
+          <h3>Client-side processing</h3>
+          <p>Every calculation — scoring, entropy, pattern detection — runs inside your browser using JavaScript. No password is ever sent to a server for analysis.</p>
+        </div>
+        <div class="about-point">
+          <h3>Secure generation</h3>
+          <p>Generated passwords are built with <code>crypto.getRandomValues()</code>, the Web Crypto API's cryptographically secure random source — never <code>Math.random()</code>.</p>
+        </div>
+        <div class="about-point">
+          <h3>Entropy</h3>
+          <p>Entropy is a mathematical estimate of search-space size, expressed in bits. It's a useful signal, not a certificate of security.</p>
+        </div>
+        <div class="about-point">
+          <h3>Password hygiene</h3>
+          <p>Strength is only part of the picture — uniqueness, storage, and MFA matter just as much as the characters themselves.</p>
+        </div>
+        <div class="about-point">
+          <h3>Privacy-first architecture</h3>
+          <p>No backend exists for password analysis or generation. What you type stays on your device.</p>
+        </div>
+      </div>
+
+      <div class="coming-soon">
+        <h3 class="coming-soon__title">Coming Soon</h3>
+        <ul class="coming-soon__list">
+          <li>Passphrase generator</li>
+          <li>Password manager integration</li>
+          <li>Secure password export</li>
+          <li>Advanced breach monitoring</li>
+          <li>Security reports</li>
+          <li>Browser extension</li>
+          <li>Multi-language support</li>
+          <li>Enterprise password auditing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__scan" aria-hidden="true"></div>
+  <div class="footer__inner">
+
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__brand-name">TAYF PASSWORD GUARDIAN</span>
+        <span class="footer__brand-tag">Privacy-first password security.</span>
+      </div>
+
+      <div class="footer__columns">
+        <div class="footer__col">
+          <h4>Product</h4>
+          <a href="#checker">Password Checker</a>
+          <a href="#generator">Password Generator</a>
+          <a href="#suggestions">Password Suggestions</a>
+          <a href="#checker">Entropy Analyzer</a>
+        </div>
+        <div class="footer__col">
+          <h4>Security</h4>
+          <a href="#checker">Password Security</a>
+          <a href="#guide">Password Best Practices</a>
+          <a href="#guide">Security Guide</a>
+          <a href="privacy.html">Privacy Protection</a>
+        </div>
+        <div class="footer__col">
+          <h4>Resources</h4>
+          <a href="#about">About</a>
+          <a href="#about">How It Works</a>
+          <a href="#guide">Security Guide</a>
+          <a href="README.md">Documentation</a>
+        </div>
+        <div class="footer__col">
+          <h4>Connect</h4>
+          <a href="https://github.com/https-cybertayf" rel="noopener" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/muhammad-abdullah-072506424/" rel="noopener" target="_blank">LinkedIn</a>
+          <a href="https://wa.me/+923483198325" target="_blank">Contact</a>
+          <a href="https://https-cybertayf.github.io/Abdullah-portfolio/" target="_blank">Portfolio</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__status">
+      <h4 class="footer__status-title">System Status</h4>
+      <div class="footer__status-grid">
+        <div class="status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          CLIENT-SIDE PROCESSING ACTIVE
+        </div>
+        <div class="status-chip">
+          <span class="status-chip__label">PASSWORD DATA</span>
+          <span class="status-chip__value">NOT STORED</span>
+        </div>
+        <div class="status-chip">
+          <span class="status-chip__label">PASSWORD TRANSMISSION</span>
+          <span class="status-chip__value">DISABLED</span>
+        </div>
+      </div>
+      <p class="footer__privacy-msg">Password analysis and generation are performed locally in your browser. TAYF Password Guardian does not store or transmit your passwords.</p>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 TAYF PASSWORD GUARDIAN — Built with privacy and security in mind.</p>
+      <div class="footer__legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
